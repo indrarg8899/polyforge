@@ -1,0 +1,14 @@
+[Unit]
+Description=PolyForge multi-agent trader
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/polyforge
+EnvironmentFile=/opt/polyforge/.env
+ExecStart=/opt/polyforge/.venv/bin/python -m polyforge.run --mode paper
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
